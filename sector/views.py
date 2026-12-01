@@ -24,10 +24,24 @@ def sector_create_list_view(request):
         )
 
 
-def sector_detail_view(request, pk):
+@csrf_exempt
+def sector_detail_update_view(request, pk):
+    # Captura os dados do pk informado, se não encontrado retorna status 404
     sector = get_object_or_404(Sector, pk=pk)
-    data = {
-        "id": sector.id, 
-        "name": sector.name
-    }
-    return JsonResponse(data)
+
+    # GET para retornar os dados do pk (detail)
+    if request.method == "GET":
+        data = {
+            "id": sector.id, 
+            "name": sector.name
+        }
+        return JsonResponse(data)
+    
+    # PUT para alterar os dados (update)
+    elif request.method == "PUT":
+        data = json.loads(request.body.decode('utf-8'))
+        sector.name = data["name"]
+        sector.save()
+        return JsonResponse(
+            {'id': sector.id, 'name': sector.name}
+        )
