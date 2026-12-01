@@ -46,3 +46,11 @@ def sector_detail_update_view(request, pk):
         return JsonResponse(
             {'id': sector.id, 'name': sector.name}
         )
+
+    # DELETE para deletar dados do pk
+    elif request.method == "DELETE":
+        sector.delete()
+        return JsonResponse(
+            {"message": "Setor excluído com sucesso!"},
+            status=200 # Retorna status code 200 para receber a mensagem no corpo da requisição JSON
+        )
