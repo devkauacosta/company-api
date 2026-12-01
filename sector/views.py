@@ -17,7 +17,8 @@ def sector_create_list_view(request):
 
     elif request.method == "POST":
         data = json.loads(request.body.decode('utf-8'))
-        new_sector = Sector(name=data['name']).save()
+        new_sector = Sector(name=data['name'])
+        new_sector.save()
         return JsonResponse(
             {'id': new_sector.id, 'name': new_sector.name},
             status=201
